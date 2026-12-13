@@ -10,6 +10,6 @@ Archive of the 旭丘高校軽音楽部67期 mobile site, saved from a mobile sp
 
 - **Encoding**: all archived HTML is UTF-8. GitHub Pages sends `charset=utf-8` in the HTTP header, which overrides `<meta charset>`, so a Shift_JIS page renders garbled. Never add Shift_JIS files.
 - **Links must include the base path**: the site is served under `/asahikeion67/`, so a root-absolute link like `/archived/...` 404s. Internal links in archived pages are absolute `/asahikeion67/...` URLs; in Astro pages use `getAssetPath()` from `src/utils/paths.js` or `import.meta.env.BASE_URL`.
-- **File names**: the original site was one flat directory of PHP pages; each `page.php?a=b` was saved as `page.php-a=b.html` and sorted into `bbs/`, `diary/`, `profile/`, `real/`, `misc/`. Many pages exist twice (an older copy in `bbs/` and the canonical one in its section); link to the section copy.
+- **File names**: the original site was one flat directory of PHP pages; each `page.php?a=b` was saved as `page.php-a=b.html` and sorted into `bbs/`, `diary/`, `profile/`, `real/`, `misc/`. `bbs/` was a catch-all dump; duplicates of section pages were removed except the few still linked.
 - `scripts/restore_archive.py` re-encodes pages and rewrites links to the files' real locations. It is idempotent; rerun it after adding archived files.
 - Pages that were never saved (comment/edit forms, later pages of long threads) fall through to `src/pages/404.astro`.
