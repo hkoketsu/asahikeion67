@@ -8,16 +8,7 @@
 
 </head>
 <body bgcolor="#FFFFFF" link="#FF0000" vlink="#000099" alink="" text="#000000">
-<TABLE width="75%;" BGCOLOR=#FF1493 align="center" style="margin-top:20px;margin-bottom:20px;">
-<tr>
-	<td BGCOLOR=#FFB9F4>
-		<p style="text-align: center;color: red;">サービス終了のお知らせ</p>
-		<p style="text-align: center;">長らくのご利用まことにありがとうございます。<br>
-		大変恐れ入りますが、当サービスは2020年９月末をもって終了させていただきます。<br>
-		詳しくは<A href="http://m-space.jp/close.php">こちら</A>を御覧ください。<br><br><A href="http://m-space.jp/"></A></p>
-	</td>
-</tr>
-</TABLE>
+
 <font size=4>
 <form name="form08" enctype="multipart/form-data" action="ent_ins_d.php?guid=on" method="post" ><div align=center></div>
 ｢ 日記 ｣を書く
@@ -25,7 +16,7 @@
 <font size="2"><font color=red>※</font>管理者のみ投稿可能<br><br></font>
 □日時指定<br>
 <font size="3">
-<select name="ttt1"><option value="2004">2004</option>
+<select name="ttt1" disabled><option value="2004">2004</option>
 <option value="2005">2005</option>
 <option value="2006">2006</option>
 <option value="2007">2007</option>
@@ -45,7 +36,7 @@
 <option value="2021">2021</option>
 <option value="2022">2022</option>
 </select></font>年<font size="3">
-<select name="ttt2"><option value="1">1</option>
+<select name="ttt2" disabled><option value="1">1</option>
 <option value="2">2</option>
 <option value="3">3</option>
 <option value="4">4</option>
@@ -58,7 +49,7 @@
 <option value="11">11</option>
 <option value="12">12</option>
 </select></font>月<font size="3">
-<select name="ttt3"><option value="1">1</option>
+<select name="ttt3" disabled><option value="1">1</option>
 <option value="2">2</option>
 <option value="3">3</option>
 <option value="4">4</option>
@@ -91,7 +82,7 @@
 <option value="31">31</option>
 </select></font>日<br>
 <font size="3">
-<select name="ttt4"><option value="0">0</option>
+<select name="ttt4" disabled><option value="0">0</option>
 <option value="1">1</option>
 <option value="2">2</option>
 <option value="3">3</option>
@@ -116,12 +107,12 @@
 <option value="22">22</option>
 <option value="23">23</option>
 </select></font>時
-<input type="text" name="ttt5" size="2" maxlength="2" value="13" istyle="4">分<br>
+<input type="text" name="ttt5" size="2" maxlength="2" value="13" istyle="4" disabled>分<br>
 <br>□タイトル<font size="2">(ﾀｸﾞ可)</font><br>
-<input size="20" type="text" name="title" istyle="1" value="" maxlength="255"><br>
+<input size="20" type="text" name="title" istyle="1" value="" maxlength="255" disabled><br>
 <br>
 □本文
-<font size="2"><textarea rows="1" cols="8" wrap="soft" istyle="1">
+<font size="2"><textarea rows="1" cols="8" wrap="soft" istyle="1" disabled>
 ◆説明
 ※本文中に添付画像を掲載する場合下記を入力下さい。
 #img1# 画像1
@@ -165,42 +156,42 @@
 ↓区切り線
 &lt;hr size=&quot;5&quot; color=&quot;black&quot;&gt;
 </textarea></font><br>
-<textarea rows="14" cols="80" wrap="soft" istyle="1" name="cont"></textarea><br>
+<textarea rows="14" cols="80" wrap="soft" istyle="1" name="cont" disabled></textarea><br>
 ▽本文予備<br>
-<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont2"></textarea><br>
-<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont3"></textarea><br>
-<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont4"></textarea><br>
-<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont5"></textarea><br>
-<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont6"></textarea><br><br>
+<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont2" disabled></textarea><br>
+<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont3" disabled></textarea><br>
+<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont4" disabled></textarea><br>
+<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont5" disabled></textarea><br>
+<textarea rows="2" cols="80" wrap="soft" istyle="1" name="cont6" disabled></textarea><br><br>
 □追記<br>
 
-<textarea rows="7" cols="80" wrap="soft" istyle="1" name="tcont"></textarea><br><br>
+<textarea rows="7" cols="80" wrap="soft" istyle="1" name="tcont" disabled></textarea><br><br>
 □画像添付<br>
 <font size="2">※｢参照｣から画像(500K迄)を選択し登録してください。</font><br>
-[1] <input type="file" name="image1" size="40"><br>
-[2] <input type="file" name="image2" size="40"><br>
-[3] <input type="file" name="image3" size="40"><br>
-[4] <input type="file" name="image4" size="40"><br>
-[5] <input type="file" name="image5" size="40"><br>
+[1] <input type="file" name="image1" size="40" disabled><br>
+[2] <input type="file" name="image2" size="40" disabled><br>
+[3] <input type="file" name="image3" size="40" disabled><br>
+[4] <input type="file" name="image4" size="40" disabled><br>
+[5] <input type="file" name="image5" size="40" disabled><br>
 <br>
-<input type="checkbox" name="transfer" value=1 >画像転送不可<a href="ent_ins_d.php-ID=asahi67keion&c_num=43336&action=entry&page=d3&guid=on.html#tra">？</a><br>
+<input type="checkbox" name="transfer" value=1  disabled>画像転送不可<a href="ent_ins_d.php-ID=asahi67keion&c_num=43336&action=entry&page=d3&guid=on.html#tra">？</a><br>
 <font size=2 color=red>※転送不可の場合、PCから画像を表示できません。</font><br>
-<input type="checkbox" name="ins_pic2" value=1 >画像表示位置を設定する<br>
+<input type="checkbox" name="ins_pic2" value=1  disabled>画像表示位置を設定する<br>
 <font size=2 color=red>※画像を本文の好きな位置に表示することが出来ます。</font><br>
-<br><input type="checkbox" name="mck" value="1" >更新通知を送信する<br>
+<br><input type="checkbox" name="mck" value="1"  disabled>更新通知を送信する<br>
 <font size="2">
 ▼更新通知ｺﾒﾝﾄ(250ﾊﾞｲﾄ)<br>
 <font size="2" color=blue>※更新通知登録者のみへのﾒｯｾｰｼﾞ</font><br>
-<textarea rows="1" cols="30" wrap="soft" istyle="1" name="updntf_cont"></textarea><br>
+<textarea rows="1" cols="30" wrap="soft" istyle="1" name="updntf_cont" disabled></textarea><br>
 <br>
-</font>■日記 管理パス<br>┗<input size="8" istyle="4" type="text" name="kee" value=""><br><font size=1 color=red>※ページ設定の日記管理パスで確認可能<br><br></font>
+</font>■日記 管理パス<br>┗<input size="8" istyle="4" type="text" name="kee" value="" disabled><br><font size=1 color=red>※ページ設定の日記管理パスで確認可能<br><br></font>
 <input type="hidden" name="ID" value="asahi67keion">
 <input type="hidden" name="c_num" value="43336">
 <input type="hidden" name="action" value="ins">
 <input type="hidden" name="page" value="d3">
 <input type="hidden" name="keyword" value="">
 <input type="hidden" name="time" value="">
-<input type="submit" value="■投稿■">
+<input type="submit" value="■投稿■" disabled>
 <div align=center></div>
 <a href="/asahikeion67/archived/html/diary/asahi67keion-43336-d3.php-guid=on&page2=0.html">←</a>
 <div align=center></div><br><font size="2"><a name=tra></a>【画像転送不可】<br>
@@ -209,9 +200,9 @@
 ﾊﾟｿｺﾝから画像表示できなくなりますのでご注意下さい。<br><br></form>
 <form action="/asahikeion67/" name="dummy">
 <a name="press"></a>【検索結果リンク】<br>
-本文に<input type=text size=13 value="#画像.富士山#">と入力すれば富士山の画像検索結果に自動リンク出来ます。<br>
+本文に<input type=text size=13 value="#画像.富士山#" disabled>と入力すれば富士山の画像検索結果に自動リンク出来ます。<br>
 以下同様に入力すればそれぞれの検索結果をﾘﾝｸできます。<br>
-<input type=text size=9 value="#サイト.富士山#"><input type=text size=9 value="#動画.富士山#"><input type=text size=9 value="#着うた.富士山#"><input type=text size=9 value="#着メロ.富士山#"><br>
+<input type=text size=9 value="#サイト.富士山#" disabled><input type=text size=9 value="#動画.富士山#" disabled><input type=text size=9 value="#着うた.富士山#" disabled><input type=text size=9 value="#着メロ.富士山#" disabled><br>
 </form></font><div align=center></div>
 </font>
 </form>

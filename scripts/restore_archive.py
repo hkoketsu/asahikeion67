@@ -7,6 +7,9 @@
    and moved assets, so relative and root-absolute links broke.
 3. Point links to the dead origin host (08.mbsp.jp) at the archived local copy when one exists.
 4. Drop the dead Universal Analytics snippet and AdStir ad loader.
+5. Replace docomo private-use emoji (drawn by an IE-only script) with Unicode emoji.
+6. Remove the mobile-space closure notice (only its own <TABLE>, not the surrounding markup).
+7. Mark every page noindex, and disable form controls: nothing can be posted any more.
 
 Idempotent: running it again changes nothing. Run from the repo root: python3 scripts/restore_archive.py
 """
@@ -31,9 +34,15 @@ GA_RE = re.compile(
     r'<!-- Global site tag \(gtag\.js\) - Google Analytics -->\s*'
     r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]*"></script>\s*'
     r'<script>.*?</script>\s*', re.S)
+NOTICE_RE = re.compile(r'<TABLE width="75%;" BGCOLOR=#FF1493[^>]*>.*?サービス終了のお知らせ.*?</TABLE>', re.S | re.I)
 AD_RE = re.compile(
     r'<script type="text/javascript">\s*var adstir_vars.*?</script>\s*'
     r'<script type="text/javascript" src="https://js\.ad-stir\.com/js/adstir\.js"></script>', re.S)
+# docomo i-mode emoji as decoded from cp932 (U+E63E..U+E757).
+EMOJI = {'\ue718': '\U0001F527', '\ue719': '\u270F\uFE0F'}
+ROBOTS_RE = re.compile(r'<meta[^>]+name\s*=\s*["\']?robots', re.I)
+HEAD_RE = re.compile(r'<head[^>]*>', re.I)
+CONTROL_RE = re.compile(r'<(input|textarea|select|button)\b(?![^>]*\bdisabled\b)([^>]*?)(/?)>', re.I)
 CHARSET_RE = re.compile(r'''(charset\s*=\s*["']?)(shift_jis|x-sjis|sjis|macintosh)''', re.I)
 
 
@@ -160,7 +169,23 @@ def main():
             stats['ga_removed'] += n
             text, n = AD_RE.subn('', text)
             stats['ads_removed'] += n
+            text, n = NOTICE_RE.subn('', text)
+            stats['notices_removed'] += n
             text = MALFORMED_RE.sub(r'href="\1"', text)
+            for code, emoji in EMOJI.items():
+                stats['emoji_replaced'] += text.count(code)
+                text = text.replace(code, emoji)
+            if not ROBOTS_RE.search(text):
+                text, n = HEAD_RE.subn(lambda m: m.group(0) + '\n<meta name="robots" content="noindex, nofollow">', text, 1)
+                stats['noindex_added'] += n
+
+            def disable(m):
+                if re.search(r'type\s*=\s*["\']?hidden', m.group(2), re.I):
+                    return m.group(0)
+                stats['controls_disabled'] += 1
+                return f'<{m.group(1)}{m.group(2)} disabled{m.group(3)}>'
+
+            text = CONTROL_RE.sub(disable, text)
 
             def attr(m):
                 value = m.group(3) if m.group(3) is not None else m.group(4) if m.group(4) is not None else m.group(5)

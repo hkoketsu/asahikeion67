@@ -9,16 +9,7 @@
 </head>
 <body onload="emoji();">
 <body bgcolor="#FFFFFF" text="#CC9999" >
-<TABLE width="75%;" BGCOLOR=#FF1493 align="center" style="margin-top:20px;margin-bottom:20px;">
-<tr>
-	<td BGCOLOR=#FFB9F4>
-		<p style="text-align: center;color: red;">サービス終了のお知らせ</p>
-		<p style="text-align: center;">長らくのご利用まことにありがとうございます。<br>
-		大変恐れ入りますが、当サービスは2020年９月末をもって終了させていただきます。<br>
-		詳しくは<A href="http://m-space.jp/close.php">こちら</A>を御覧ください。<br><br><A href="http://m-space.jp/"></A></p>
-	</td>
-</tr>
-</TABLE>
+
 <font size=1>
 <form name="form01" action="a2.php?guid=on" method="post" enctype="multipart/form-data">
 <div align=center></div>
@@ -30,10 +21,10 @@
 </font>
 <div align=center></div>
 □画像ﾀｲﾄﾙ<font size="1">(ﾀｸﾞ可)</font><br>
-<input type="text" name="title" size="30" maxlength="98" value="坂口"><br>
+<input type="text" name="title" size="30" maxlength="98" value="坂口" disabled><br>
 <br>□投稿日時<br>
 <font size="3">
-<select name="ttt1"><option value="2004">2004</option>
+<select name="ttt1" disabled><option value="2004">2004</option>
 <option value="2005">2005</option>
 <option value="2006">2006</option>
 <option value="2007">2007</option>
@@ -52,7 +43,7 @@
 <option value="2020">2020</option>
 <option value="2021">2021</option>
 <option value="2022">2022</option>
-</select></font>年<font size="3"><select name="ttt2"><option value="1">1</option>
+</select></font>年<font size="3"><select name="ttt2" disabled><option value="1">1</option>
 <option value="2">2</option>
 <option value="3">3</option>
 <option value="4">4</option>
@@ -64,7 +55,7 @@
 <option value="10">10</option>
 <option value="11">11</option>
 <option value="12">12</option>
-</select></font>月<font size="3"><select name="ttt3"><option value="1">1</option>
+</select></font>月<font size="3"><select name="ttt3" disabled><option value="1">1</option>
 <option value="2">2</option>
 <option value="3">3</option>
 <option value="4">4</option>
@@ -96,19 +87,19 @@
 <option value="30">30</option>
 <option value="31">31</option>
 </select></font>日<br>
-<input type="text" name="ttt4" size="2" maxlength="2" istyle="4" mode="numeric" value="20">時
-<input type="text" name="ttt5" size="2" maxlength="2" istyle="4" mode="numeric" value="50">分
+<input type="text" name="ttt4" size="2" maxlength="2" istyle="4" mode="numeric" value="20" disabled>時
+<input type="text" name="ttt5" size="2" maxlength="2" istyle="4" mode="numeric" value="50" disabled>分
 <input type="hidden" name="ttt6" value="00"><br>
 <br>□画像紹介文<br>
-<textarea name="cont" rows="4" cols="30" wrap="soft" istyle="1">残酷な天使のベース</textarea><br><br>
+<textarea name="cont" rows="4" cols="30" wrap="soft" istyle="1" disabled>残酷な天使のベース</textarea><br><br>
 □画像変更<br>
 <font size="1">※変更する場合のみ｢参照｣から画像(500K迄)を選択し変更してください。</font><br>
-<input type="file" name="image" size="40"><br>
-<br><input type="checkbox" name="transfer" value="1" >画像転送不可<br>
+<input type="file" name="image" size="40" disabled><br>
+<br><input type="checkbox" name="transfer" value="1"  disabled>画像転送不可<br>
 <br>□編集ｷｰ<br>
-<input type="text" name="e_key" size="10" value="" istyle="4"><br>
+<input type="text" name="e_key" size="10" value="" istyle="4" disabled><br>
 <br>
-<input type="checkbox" name="del_f" value="1">画像削除<br>
+<input type="checkbox" name="del_f" value="1" disabled>画像削除<br>
 <font size="1">※投稿を削除する場合ﾁｪｯｸして下さい。</font><br>
 <br>
 <input type="hidden" name="ID" value="asahi67keion">
@@ -117,7 +108,7 @@
 <input type="hidden" name="action" value="edit">
 <input type="hidden" name="n" value="98242">
 <input type="hidden" name="keyword" value="">
-<input type="submit" name="entry" value=" 送信 "><br>
+<input type="submit" name="entry" value=" 送信 " disabled><br>
 <div align=center></div>
 <a href="asahi67keion-39149-ac.php-guid=on&page=0.html">←どばどば</a><br>
 <div align=center></div>
