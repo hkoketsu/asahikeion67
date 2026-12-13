@@ -109,8 +109,8 @@ const { photos, currentPage, totalPages, totalPhotos } = Astro.props;
       <h2>フォトギャラリー</h2>
       <div class="photo-grid">
         {photos.map((photo, index) => (
-          <a href={photo} target="_blank" class="photo-item">
-            <img src={photo} alt={`Photo ${(currentPage - 1) * 10 + index + 1}`} />
+          <a href={getAssetPath(photo)} target="_blank" class="photo-item">
+            <img src={getAssetPath(photo)} alt={`Photo ${(currentPage - 1) * 10 + index + 1}`} />
           </a>
         ))}
       </div>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/global.css';
+const base = import.meta.env.BASE_URL || '/';
+---
+
+<BaseLayout title="ページが見つかりません - 旭丘軽音楽部">
+  <main class="main-content not-found">
+    <p class="site-title">旭丘軽音67期</p>
+    <p>このページはアーカイブに残っていません。</p>
+    <p class="note">コメント投稿・編集画面など、当時保存されなかったページです。</p>
+    <nav class="navigation">
+      <a href="javascript:history.back()">前のページに戻る</a>
+      <a href={`${base}`}>ホームに戻る</a>
+    </nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding-top: 3rem;
+  }
+
+  .note {
+    color: #808080;
+    font-size: 0.9rem;
+  }
+
+  .navigation {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .navigation a {
+    padding: 0.8rem 2rem;
+    color: #333;
+    text-decoration: none;
+    border: 2px solid #808080;
+    border-radius: 25px;
+  }
+</style>
