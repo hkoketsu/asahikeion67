@@ -1,53 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getAssetPath } from '../utils/paths.js';
-const base = import.meta.env.BASE_URL || '/';
+import ArchiveMenu from '../components/ArchiveMenu.astro';
 
-// The band pages are the archived song lists; each song links to its comment page there.
-const bands = [
-  { name: 'GARNET BULLET', page: 'asahi67keion-13992-n2.php-guid=on.html' },
-  { name: 'Bleistift', page: 'asahi67keion-14256-n.php-guid=on.html' },
-  { name: 'あすたりずむ', page: 'asahi67keion-14137-n3.php-guid=on.html' },
-  { name: 'レクリプス', page: 'asahi67keion-14138-n3.php-guid=on.html' },
+// From the archived songtop (photo/asahi67keion-237020-ch.php-guid=on.html). Each band links to its
+// archived song list, where every song opens its comment page.
+const songs = [
+  { name: 'GARNET BULLET', href: 'bbs/asahi67keion-13992-n2.php-guid=on.html' },
+  { name: 'Bleistift', href: 'bbs/asahi67keion-14256-n.php-guid=on.html' },
+  { name: 'あすたりずむ', href: 'bbs/asahi67keion-14137-n3.php-guid=on.html' },
+  { name: 'レクリプス', href: 'bbs/asahi67keion-14138-n3.php-guid=on.html' },
 ];
 ---
 
 <BaseLayout title="songtop">
-  <main class="song-top">
-    <img src={getAssetPath('/archived/_ppic_/458/66153a.jpg')} alt="SONG" /><br />
-    <b>SONG</b><br />
-    <br />
-    {bands.map((band) => (
-      <>
-        <a href={getAssetPath(`/archived/html/bbs/${band.page}`)}>{band.name}</a><br />
-        <br />
-      </>
-    ))}
-    <br />
-    <div class="back">[<a href={base}>←カラオケ</a>]</div>
-  </main>
+  <ArchiveMenu
+    heading={{ image: '/archived/_ppic_/458/66153a.jpg', title: 'SONG' }}
+    bands={[{ entries: songs }]}
+    back="←カラオケ"
+    bg="#000000" text="#FFFFFF" link="#FFFFFF" vlink="#C0C0C0" fontSize={3}
+  />
 </BaseLayout>
-
-<style>
-  /* Mirrors the archived songtop page: unstyled mobile HTML in the browser's default look. */
-  .song-top {
-    padding: 8px;
-    font-family: "Times New Roman", "Hiragino Mincho ProN", serif;
-    font-size: 16px;
-    line-height: normal;
-    color: #000;
-  }
-
-  .song-top a {
-    color: #0000ee;
-    text-decoration: underline;
-  }
-
-  .song-top a:visited {
-    color: #551a8b;
-  }
-
-  .back {
-    text-align: center;
-  }
-</style>

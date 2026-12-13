@@ -1,0 +1,91 @@
+---
+// Band menu in the look of the archived mobile pages (PROF / DIARY / SONG).
+// Colours come from each original page's <body bgcolor text link vlink> attributes.
+import { getAssetPath } from '../utils/paths.js';
+
+export interface Entry {
+  name: string;
+  /** Archived page path under /archived/html/, or an absolute external URL. */
+  href: string;
+}
+
+export interface Band {
+  logo?: string;
+  entries: Entry[];
+}
+
+export interface Props {
+  bands: Band[];
+  back: string;
+  bg: string;
+  text: string;
+  link: string;
+  vlink: string;
+  /** Legacy <font size>: 2 = small, 3 = normal. */
+  fontSize: 2 | 3;
+  /** Draw each band in a centred 50%-wide white cell. */
+  boxed?: boolean;
+  heading?: { image: string; title: string };
+}
+
+const { bands, back, bg, text, link, vlink, fontSize, boxed = false, heading } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const href = (h: string) => (/^https?:/.test(h) ? h : getAssetPath(`/archived/html/${h}`));
+---
+
+<main
+  class:list={['archive-menu', { boxed }]}
+  style={`--bg:${bg};--text:${text};--link:${link};--vlink:${vlink};--size:${fontSize === 2 ? '13px' : '16px'}`}
+>
+  {heading && (
+    <>
+      <br /><br />
+      <img src={getAssetPath(heading.image)} alt={heading.title} /><br />
+      <b>{heading.title}</b><br />
+      <br />
+    </>
+  )}
+  {bands.map((band) => (
+    <div class="band">
+      {band.logo && (<><img src={getAssetPath(band.logo)} alt="" /><br /><br /></>)}
+      {band.entries.map((e) => (
+        <><a href={href(e.href)}>{e.name}</a><br /><br /></>
+      ))}
+    </div>
+  ))}
+  <div class="back">[<a href={base}>{back}</a>]</div>
+</main>
+
+<style>
+  .archive-menu {
+    min-height: 100vh;
+    padding: 8px;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    font-family: "Times New Roman", "Hiragino Mincho ProN", serif;
+    font-size: var(--size);
+    line-height: normal;
+  }
+
+  .archive-menu a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .archive-menu a:visited {
+    color: var(--vlink);
+  }
+
+  .boxed .band {
+    width: 50%;
+    margin: 0 auto 1.5em;
+    padding: 1px 0;
+    background: #fff;
+    font-weight: bold;
+  }
+
+  .back {
+    margin-top: 1em;
+  }
+</style>

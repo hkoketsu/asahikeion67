@@ -6,7 +6,7 @@
    The original site was one flat directory; the archive split it into bbs/diary/profile/real/misc
    and moved assets, so relative and root-absolute links broke.
 3. Point links to the dead origin host (08.mbsp.jp) at the archived local copy when one exists.
-4. Drop the dead Universal Analytics snippet.
+4. Drop the dead Universal Analytics snippet and AdStir ad loader.
 
 Idempotent: running it again changes nothing. Run from the repo root: python3 scripts/restore_archive.py
 """
@@ -31,6 +31,9 @@ GA_RE = re.compile(
     r'<!-- Global site tag \(gtag\.js\) - Google Analytics -->\s*'
     r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]*"></script>\s*'
     r'<script>.*?</script>\s*', re.S)
+AD_RE = re.compile(
+    r'<script type="text/javascript">\s*var adstir_vars.*?</script>\s*'
+    r'<script type="text/javascript" src="https://js\.ad-stir\.com/js/adstir\.js"></script>', re.S)
 CHARSET_RE = re.compile(r'''(charset\s*=\s*["']?)(shift_jis|x-sjis|sjis|macintosh)''', re.I)
 
 
@@ -155,6 +158,8 @@ def main():
             text = CHARSET_RE.sub(r'\1UTF-8', text)
             text, n = GA_RE.subn('', text)
             stats['ga_removed'] += n
+            text, n = AD_RE.subn('', text)
+            stats['ads_removed'] += n
             text = MALFORMED_RE.sub(r'href="\1"', text)
 
             def attr(m):
