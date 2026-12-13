@@ -79,10 +79,16 @@ const href = (h: string) => (/^https?:/.test(h) ? h : getAssetPath(`/archived/ht
 
   .boxed .band {
     width: 50%;
+    min-width: min(100%, 300px);
     margin: 0 auto 1.5em;
     padding: 1px 0;
     background: #fff;
     font-weight: bold;
+  }
+
+  .archive-menu img {
+    max-width: 100%;
+    height: auto;
   }
 
   .back {

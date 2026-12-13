@@ -10,6 +10,8 @@
 5. Replace docomo private-use emoji (drawn by an IE-only script) with Unicode emoji.
 6. Remove the mobile-space closure notice (only its own <TABLE>, not the surrounding markup).
 7. Mark every page noindex, and disable form controls: nothing can be posted any more.
+8. Add a viewport tag: these were phone pages, and without it phone browsers shrink them to desktop width.
+   Also cap form fields and images at the screen width so they don't force sideways scrolling.
 
 Idempotent: running it again changes nothing. Run from the repo root: python3 scripts/restore_archive.py
 """
@@ -40,6 +42,11 @@ AD_RE = re.compile(
     r'<script type="text/javascript" src="https://js\.ad-stir\.com/js/adstir\.js"></script>', re.S)
 # docomo i-mode emoji as decoded from cp932 (U+E63E..U+E757).
 EMOJI = {'\ue718': '\U0001F527', '\ue719': '\u270F\uFE0F'}
+VIEWPORT_RE = re.compile(r'<meta[^>]+name\s*=\s*["\']?viewport', re.I)
+MOBILE_CSS = ('<style id="archive-mobile">img, textarea, input, select, table '
+              '{ max-width: 100%; box-sizing: border-box; } img { height: auto; } '
+              '@media (max-width: 600px) { font[size="1"] { font-size: 13px; } }</style>')
+MOBILE_CSS_RE = re.compile(r'<style id="archive-mobile">.*?</style>', re.S)
 ROBOTS_RE = re.compile(r'<meta[^>]+name\s*=\s*["\']?robots', re.I)
 HEAD_RE = re.compile(r'<head[^>]*>', re.I)
 CONTROL_RE = re.compile(r'<(input|textarea|select|button)\b(?![^>]*\bdisabled\b)([^>]*?)(/?)>', re.I)
@@ -178,6 +185,16 @@ def main():
             if not ROBOTS_RE.search(text):
                 text, n = HEAD_RE.subn(lambda m: m.group(0) + '\n<meta name="robots" content="noindex, nofollow">', text, 1)
                 stats['noindex_added'] += n
+            if not VIEWPORT_RE.search(text):
+                text, n = HEAD_RE.subn(
+                    lambda m: m.group(0) + '\n<meta name="viewport" content="width=device-width, initial-scale=1">', text, 1)
+                stats['viewport_added'] += n
+            if 'id="archive-mobile"' not in text:
+                text = VIEWPORT_RE.sub(lambda m: MOBILE_CSS + '\n' + m.group(0), text, 1)
+                stats['mobile_css_added'] += 1
+            elif MOBILE_CSS not in text:
+                text = MOBILE_CSS_RE.sub(lambda m: MOBILE_CSS, text, 1)
+                stats['mobile_css_updated'] += 1
 
             def disable(m):
                 if re.search(r'type\s*=\s*["\']?hidden', m.group(2), re.I):
