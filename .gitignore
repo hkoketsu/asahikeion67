@@ -34,3 +34,5 @@ pnpm-debug.log*
 
 # serena project files (if not needed in repo)
 # .serena/
+
+__pycache__/

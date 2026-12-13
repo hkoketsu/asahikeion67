@@ -4,45 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This appears to be a legacy Japanese mobile website archive with static HTML pages preserved from a mobile space service that closed in 2020. The site contains:
+Archive of the 旭丘高校軽音楽部67期 mobile site, saved from a mobile space service (mbsp.jp) that closed in 2020. An Astro site in `src/pages/` provides the new top-level pages; the original pages are static HTML under `public/archived/html/`. Deployed to GitHub Pages at https://hkoketsu.github.io/asahikeion67/ by `.github/workflows/deploy.yml` on every push to `main`.
 
-- Static HTML pages (mostly PHP output saved as HTML)
-- JavaScript files for emoji and UI handling
-- CSS stylesheets for PC display
-- Image resources in `_ppic_` and `_upimg_` directories
+## Archived pages
 
-## Project Structure
-
-```
-/
-├── index.html                 # Main entry page
-├── _css/                      # Stylesheets
-│   └── default_pc.css        # PC display styles
-├── _js/                       # JavaScript files
-│   └── iwindow_pc.js         # Window handling for PC
-├── _emoji/                    # Emoji handling scripts
-│   ├── emoji1.js
-│   ├── pc_emoji.js
-│   └── pc_emoji3.js
-├── _ppic_/                    # Image resources
-└── *.html                     # Archived PHP pages saved as HTML
-```
-
-## Character Encoding
-
-All HTML files use Shift_JIS encoding (`charset=Shift_JIS`). When editing these files, ensure proper encoding is maintained to preserve Japanese text.
-
-## Development Notes
-
-This is an archived static website - there are no build processes or active development scripts. Any modifications should:
-
-1. Preserve the original character encoding (Shift_JIS)
-2. Maintain compatibility with the existing JavaScript and CSS files
-3. Keep the static nature of the site (no server-side processing required)
-
-## Important Considerations
-
-- The site was part of a mobile space service that ended in 2020
-- Google Analytics tracking code is present but likely inactive
-- Ad service (AdStir) code is embedded but the service may no longer be operational
-- All dynamic PHP functionality has been converted to static HTML files
+- **Encoding**: all archived HTML is UTF-8. GitHub Pages sends `charset=utf-8` in the HTTP header, which overrides `<meta charset>`, so a Shift_JIS page renders garbled. Never add Shift_JIS files.
+- **Links must include the base path**: the site is served under `/asahikeion67/`, so a root-absolute link like `/archived/...` 404s. Internal links in archived pages are absolute `/asahikeion67/...` URLs; in Astro pages use `getAssetPath()` from `src/utils/paths.js` or `import.meta.env.BASE_URL`.
+- **File names**: the original site was one flat directory of PHP pages; each `page.php?a=b` was saved as `page.php-a=b.html` and sorted into `bbs/`, `diary/`, `profile/`, `real/`, `misc/`. Many pages exist twice (an older copy in `bbs/` and the canonical one in its section); link to the section copy.
+- `scripts/restore_archive.py` re-encodes pages and rewrites links to the files' real locations. It is idempotent; rerun it after adding archived files.
+- Pages that were never saved (comment/edit forms, later pages of long threads) fall through to `src/pages/404.astro`.
