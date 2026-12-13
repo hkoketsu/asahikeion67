@@ -1,150 +1,62 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/global.css';
 import { getAssetPath } from '../utils/paths.js';
 const base = import.meta.env.BASE_URL || '/';
+
+// From the archived link page (misc/asahi67keion-60488-l.php-guid=on.html). The linked spaces were on
+// the same closed service, so the links are kept as they were.
+const links = [
+  { name: 'ほもほも軽音部', url: 'http://22.xmbs.jp/asahi66keion/?guid=on' },
+  { name: 'ごきごき軽音部', url: 'http://70.xmbs.jp/asahi65keion/?guid=on' },
+  { name: 'ぺろぺろ軽音部', url: 'http://26.xmbs.jp/asahikeion68/' },
+  { name: 'だる後援会', url: 'http://17.xmbs.jp/asahi67hand/' },
+];
 ---
 
-
-<BaseLayout title="LINK - 旭丘軽音楽部">
-  <main class="main-content">
-    <div class="link-header">
-      <img src={getAssetPath("/archived/_ppic_/275/9947f7.jpg")} alt="LINK" class="link-logo" />
-      <img src={getAssetPath("/archived/_ppic_/870/51f659.gif")} alt="装飾" class="link-decoration" />
-    </div>
-    
-    <div class="link-content">
-      <div class="link-section">
-        <div class="links">
-          <a href="http://22.xmbs.jp/asahi66keion/?guid=on" class="link-item" target="_blank">
-            <img src={getAssetPath("/archived/_ppic_/220/ae2b70.gif")} alt="リンクアイコン" class="link-icon" />
-            <span class="link-text">ろくろく軽音部</span>
-          </a>
-          
-          <a href="http://70.xmbs.jp/asahi65keion/?guid=on" class="link-item" target="_blank">
-            <img src={getAssetPath("/archived/_ppic_/220/ae2b70.gif")} alt="リンクアイコン" class="link-icon" />
-            <span class="link-text">ろくご軽音部</span>
-          </a>
-          
-          <a href="http://26.xmbs.jp/asahikeion68/" class="link-item" target="_blank">
-            <img src={getAssetPath("/archived/_ppic_/220/ae2b70.gif")} alt="リンクアイコン" class="link-icon" />
-            <span class="link-text">ろくはち軽音部</span>
-          </a>
-          
-          <a href="http://17.xmbs.jp/asahi67hand/" class="link-item" target="_blank">
-            <img src={getAssetPath("/archived/_ppic_/220/ae2b70.gif")} alt="リンクアイコン" class="link-icon" />
-            <span class="link-text">ろくなな演劇部</span>
-          </a>
-        </div>
-      </div>
-      
-    </div>
-    
-    <nav class="navigation">
-      <a href={`${base}`}>ホームに戻る</a>
-    </nav>
+<BaseLayout title="link">
+  <main class="links">
+    <img src={getAssetPath('/archived/_ppic_/275/9947f7.jpg')} alt="LINK" />
+    <img src={getAssetPath('/archived/_ppic_/870/51f659.gif')} alt="非常事態です。逃げるなら今のうちです。" />
+    <hr /><br />
+    {links.map((l) => (
+      <>
+        　　　　　　　<img src={getAssetPath('/archived/_ppic_/220/ae2b70.gif')} alt="" /><a href={l.url}>{l.name}</a><br /><br />
+      </>
+    ))}
+    <hr />
+    <hr />
+    <div class="center">←前|次→|<a href={`${base}link`}>最初</a>|<a href={`${base}link`}>最新</a><br />(1/1)</div>
+    <hr />
+    <hr />
+    <a href={base}>top</a>
   </main>
 </BaseLayout>
 
 <style>
-  .link-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .link-logo {
-    max-height: 100px;
-    width: auto;
-  }
-
-  .link-decoration {
-    max-height: 60px;
-    width: auto;
-  }
-  
-  .link-content {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 2rem;
-    background: #ffffff;
-    border-radius: 8px;
-  }
-  
-  .link-section {
-    margin: 2rem 0;
-  }
-  
+  /* Mirrors the archived link page: <body bgcolor="#FFFFFF" text="#555555" link="#808080">, <font size=1>. */
   .links {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    padding: 8px;
+    min-height: 100vh;
+    background: #fff;
+    color: #555;
+    font-family: "Times New Roman", "Hiragino Mincho ProN", serif;
+    font-size: 10px;
+    line-height: normal;
   }
-  
-  .link-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    background: #f9f9f9;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    text-decoration: none;
+
+  .links a {
     color: #808080;
-    transition: all 0.3s;
-  }
-  
-  .link-item:hover {
-    background: #fff;
-    border-color: #808080;
-    transform: translateX(10px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .link-icon {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-  }
-  
-  .link-text {
-    flex: 1;
-    font-size: 1rem;
-    margin-left: 2rem;
+    text-decoration: underline;
   }
 
-  
-  .navigation {
-    margin-top: 3rem;
+  hr {
+    width: 90%;
+    margin: 0.5em auto;
+    border: 0;
+    border-top: 2px groove #c0c0c0;
+  }
+
+  .center {
     text-align: center;
-  }
-  
-  .navigation a {
-    display: inline-block;
-    padding: 0.8rem 2rem;
-    background: #fff;
-    color: #333;
-    text-decoration: none;
-    border: 2px solid #808080;
-    border-radius: 25px;
-    transition: all 0.3s;
-  }
-  
-  .navigation a:hover {
-    background: #808080;
-    color: white;
-  }
-  
-  @media (max-width: 768px) {
-    .link-header {
-      flex-direction: column;
-    }
-
-    .link-content {
-      padding: 1rem;
-    }
   }
 </style>

@@ -1,277 +1,137 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/global.css';
 import { getAssetPath } from '../../utils/paths.js';
-const base = import.meta.env.BASE_URL || '/';
 
-export async function getStaticPaths() {
-  // Get all photos from the archived directory
-  const photos = [
-    '/archived/_alpic2c_/1/106/18b359.jpeg',
-    '/archived/_alpic2c_/1/119/6b63e6.jpeg',
-    '/archived/_alpic2c_/1/41/9648a0.jpeg',
-    '/archived/_alpic2c_/1/446/172d72.jpeg',
-    '/archived/_alpic2c_/1/538/b45110.jpg',
-    '/archived/_alpic2c_/1/560/06b48f.jpeg',
-    '/archived/_alpic2c_/1/637/b4d2b2.jpeg',
-    '/archived/_alpic2c_/1/672/3f97b8.jpeg',
-    '/archived/_alpic2c_/1/882/bc3847.jpeg',
-    '/archived/_alpic2c_/1/892/6090b5.jpeg',
-    '/archived/_alpic2c_/1/917/09f975.jpeg',
-    '/archived/_alpic2c_/1/98/9440cc.jpeg',
-    '/archived/_alpic2c_/2/103/5a108a.jpeg',
-    '/archived/_alpic2c_/2/125/ac5e42.jpeg',
-    '/archived/_alpic2c_/2/170/a1b873.jpeg',
-    '/archived/_alpic2c_/2/216/2f8126.png',
-    '/archived/_alpic2c_/2/283/4f8233.jpeg',
-    '/archived/_alpic2c_/2/350/93575b.jpeg',
-    '/archived/_alpic2c_/2/442/9d7124.jpeg',
-    '/archived/_alpic2c_/2/63/94f558.jpeg',
-    '/archived/_alpic2c_/2/653/5913ca.jpeg',
-    '/archived/_alpic2c_/2/668/e9b7df.jpeg',
-    '/archived/_alpic2c_/2/690/cf37c0.jpeg',
-    '/archived/_alpic2c_/2/836/ac08c6.jpeg',
-    '/archived/_alpic2c_/2/907/bf33b2.jpeg',
-    '/archived/_alpic2c_/2/938/4e6e72.jpeg',
-    '/archived/_alpic2c_/2/966/bad887.jpeg',
-    '/archived/_alpic2c_/3/140/14e567.jpeg',
-    '/archived/_alpic2c_/3/194/307814.jpeg',
-    '/archived/_alpic2c_/3/247/2553a9.jpeg',
-    '/archived/_alpic2c_/3/345/0e4f3b.jpeg',
-    '/archived/_alpic2c_/3/349/6011cf.jpeg',
-    '/archived/_alpic2c_/3/378/9caaca.jpg',
-    '/archived/_alpic2c_/3/410/86438a.jpeg',
-    '/archived/_alpic2c_/3/417/9909b5.jpeg',
-    '/archived/_alpic2c_/3/421/425447.jpeg',
-    '/archived/_alpic2c_/3/432/214c40.jpeg',
-    '/archived/_alpic2c_/3/741/8c319f.jpeg',
-    '/archived/_alpic2c_/3/789/60f402.jpeg',
-    '/archived/_alpic2c_/3/819/dc5751.jpeg',
-    '/archived/_alpic2c_/3/926/8b0e7e.jpeg',
-    '/archived/_alpic2c_/4/130/adc0c7.jpeg',
-    '/archived/_alpic2c_/4/21/714c8f.jpeg',
-    '/archived/_alpic2c_/4/277/d612f6.jpg',
-    '/archived/_alpic2c_/4/29/d26ffc.jpeg',
-    '/archived/_alpic2c_/4/308/77615f.jpeg',
-    '/archived/_alpic2c_/4/31/86638b.png',
-    '/archived/_alpic2c_/4/342/4d2d8a.jpeg',
-    '/archived/_alpic2c_/4/373/ff8829.jpeg',
-    '/archived/_alpic2c_/4/472/73d340.jpeg',
-    '/archived/_alpic2c_/4/527/ed7ec2.jpeg',
-    '/archived/_alpic2c_/4/567/eb8199.jpeg',
-    '/archived/_alpic2c_/4/728/09d221.jpeg',
-    '/archived/_alpic2c_/4/738/79a030.jpeg',
-    '/archived/_alpic2c_/4/792/66c385.jpeg',
-    '/archived/_alpic2c_/4/829/69aa18.jpeg',
-    '/archived/_alpic2c_/4/975/6baac9.jpeg',
-    '/archived/_alpic2c_/5/150/2074d0.jpeg',
-    '/archived/_alpic2c_/5/25/5bf9af.jpeg',
-    '/archived/_alpic2c_/5/277/37b616.jpeg',
-    '/archived/_alpic2c_/5/418/5201d9.jpeg',
-    '/archived/_alpic2c_/5/467/c69925.jpeg',
-    '/archived/_alpic2c_/5/50/c77dee.jpeg',
-    '/archived/_alpic2c_/5/672/d9a9fc.jpeg',
-    '/archived/_alpic2c_/5/677/012c9e.jpeg'
-  ];
+// The archived photo album (profile/asahi67keion-39149-ac.php-guid=on*.html), newest first. Only 10 of
+// its 20 list pages were saved; these are the 65 photos on them. Each opens its archived comment page.
+const photos = [
+  { img: '/archived/_alpic2c_/2/216/2f8126.png', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100035&page=ac&page2=0&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/672/3f97b8.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100034&page=ac&page2=1&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/672/d9a9fc.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100033&page=ac&page2=2&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/917/09f975.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100032&page=ac&page2=3&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/21/714c8f.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100027&page=ac&page2=4&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/106/18b359.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100021&page=ac&page2=5&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/741/8c319f.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100020&page=ac&page2=6&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/50/c77dee.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100019&page=ac&page2=7&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/527/ed7ec2.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100018&page=ac&page2=8&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/410/86438a.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100017&page=ac&page2=9&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/194/307814.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100016&page=ac&page2=10&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/31/86638b.png', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100009&page=ac&page2=11&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/836/ac08c6.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100007&page=ac&page2=12&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/277/d612f6.jpg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=100006&page=ac&page2=13&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/350/93575b.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99999&page=ac&page2=14&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/690/cf37c0.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99982&page=ac&page2=15&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/907/bf33b2.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99958&page=ac&page2=16&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/792/66c385.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99957&page=ac&page2=17&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/417/9909b5.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99956&page=ac&page2=18&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/418/5201d9.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99955&page=ac&page2=19&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/119/6b63e6.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99952&page=ac&page2=20&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/140/14e567.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99951&page=ac&page2=21&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/432/214c40.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99950&page=ac&page2=22&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/342/4d2d8a.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99948&page=ac&page2=23&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/789/60f402.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99947&page=ac&page2=24&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/345/0e4f3b.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99946&page=ac&page2=25&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/472/73d340.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99945&page=ac&page2=26&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/283/4f8233.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99944&page=ac&page2=27&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/130/adc0c7.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99943&page=ac&page2=28&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/567/eb8199.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99942&page=ac&page2=29&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/892/6090b5.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99940&page=ac&page2=30&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/975/6baac9.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99939&page=ac&page2=31&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/467/c69925.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99937&page=ac&page2=32&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/421/425447.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99924&page=ac&page2=33&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/668/e9b7df.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99914&page=ac&page2=34&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/926/8b0e7e.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99904&page=ac&page2=35&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/29/d26ffc.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99903&page=ac&page2=36&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/819/dc5751.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99900&page=ac&page2=37&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/882/bc3847.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99899&page=ac&page2=38&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/170/a1b873.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=99897&page=ac&page2=39&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/738/79a030.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98269&page=ac&page2=170&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/63/94f558.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98265&page=ac&page2=171&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/938/4e6e72.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98264&page=ac&page2=172&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/728/09d221.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98260&page=ac&page2=173&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/446/172d72.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98259&page=ac&page2=174&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/150/2074d0.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98258&page=ac&page2=175&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/308/77615f.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98251&page=ac&page2=176&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/829/69aa18.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98247&page=ac&page2=177&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/560/06b48f.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98245&page=ac&page2=178&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/25/5bf9af.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98244&page=ac&page2=179&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/277/37b616.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98243&page=ac&page2=180&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/653/5913ca.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98242&page=ac&page2=181&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/247/2553a9.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98241&page=ac&page2=182&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/349/6011cf.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98240&page=ac&page2=183&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/98/9440cc.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98239&page=ac&page2=184&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/442/9d7124.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98238&page=ac&page2=185&guid=on.html' },
+  { img: '/archived/_alpic2c_/5/677/012c9e.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98217&page=ac&page2=186&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/966/bad887.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98216&page=ac&page2=187&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/637/b4d2b2.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98215&page=ac&page2=188&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/41/9648a0.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98214&page=ac&page2=189&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/125/ac5e42.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98213&page=ac&page2=190&guid=on.html' },
+  { img: '/archived/_alpic2c_/2/103/5a108a.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98207&page=ac&page2=191&guid=on.html' },
+  { img: '/archived/_alpic2c_/4/373/ff8829.jpeg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=98199&page=ac&page2=192&guid=on.html' },
+  { img: '/archived/_alpic2c_/3/378/9caaca.jpg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=97910&page=ac&page2=193&guid=on.html' },
+  { img: '/archived/_alpic2c_/1/538/b45110.jpg', page: 'pb2.php-ID=asahi67keion&c_num=39149&serial=97827&page=ac&page2=194&guid=on.html' },
+];
+const PER_PAGE = 10;
 
-  const PHOTOS_PER_PAGE = 10;
-  const totalPages = Math.ceil(photos.length / PHOTOS_PER_PAGE);
-
-  return Array.from({ length: totalPages }).map((_, index) => {
-    const page = index + 1;
-    const start = index * PHOTOS_PER_PAGE;
-    const end = start + PHOTOS_PER_PAGE;
-    
-    return {
-      params: { page: page.toString() },
-      props: {
-        photos: photos.slice(start, end),
-        currentPage: page,
-        totalPages,
-        totalPhotos: photos.length
-      }
-    };
-  });
+export function getStaticPaths() {
+  // Runs in isolation from the rest of the frontmatter: 65 photos, 10 per page.
+  const total = Math.ceil(65 / 10);
+  return Array.from({ length: total }, (_, i) => ({ params: { page: String(i + 1) }, props: { total } }));
 }
 
-const { photos, currentPage, totalPages, totalPhotos } = Astro.props;
+const { total } = Astro.props;
+const current = Number(Astro.params.page);
+const shown = photos.slice((current - 1) * PER_PAGE, current * PER_PAGE);
+const base = import.meta.env.BASE_URL || '/';
+const pageUrl = (n: number) => `${base}photo/${n}`;
 ---
 
-
-<BaseLayout title={`PHOTO - ページ ${currentPage} - 旭丘軽音楽部`}>
-  <main class="main-content">
-    <div class="photo-header">
-      <img src={getAssetPath("/archived/_ppic_/301/366e39.jpg")} alt="Header image" />
-      <div class="photo-title">p a c h i</div>
+<BaseLayout title="PHOTO">
+  <main class="album">
+    <div class="center"><img src={getAssetPath('/archived/_ppic_/301/366e39.jpg')} alt="PHOTO" /></div>
+    <div class="owner">p a c h i</div><br />
+    {shown.map((p) => (
+      <a href={getAssetPath(`/archived/html/profile/${p.page}`)}><img src={getAssetPath(p.img)} alt="" /></a>
+    ))}
+    <div class="center pager">
+      {current > 1 ? <a href={pageUrl(current - 1)}>←</a> : '←'}|{current < total ? <a href={pageUrl(current + 1)}>→</a> : '→'}|<a href={pageUrl(total)}>最初</a>|<a href={pageUrl(1)}>最新</a>
+      <br />({current}/{total})
     </div>
-    
-    <div class="photo-gallery">
-      <h2>フォトギャラリー</h2>
-      <div class="photo-grid">
-        {photos.map((photo, index) => (
-          <a href={getAssetPath(photo)} target="_blank" class="photo-item">
-            <img src={getAssetPath(photo)} alt={`Photo ${(currentPage - 1) * 10 + index + 1}`} />
-          </a>
-        ))}
-      </div>
-      
-      <div class="pagination">
-        <p class="photo-count">{currentPage}/{totalPages}ページ (全{totalPhotos}枚)</p>
-        <div class="page-navigation">
-          {currentPage > 1 && (
-            <a href={`${base}photo/${currentPage - 1}`} class="page-link">← 前のページ</a>
-          )}
-          
-          <div class="page-numbers">
-            {Array.from({ length: totalPages }).map((_, i) => {
-              const page = i + 1;
-              return (
-                <a 
-                  href={`${base}photo/${page}`} 
-                  class={`page-number ${page === currentPage ? 'active' : ''}`}
-                >
-                  {page}
-                </a>
-              );
-            })}
-          </div>
-          
-          {currentPage < totalPages && (
-            <a href={`${base}photo/${currentPage + 1}`} class="page-link">次のページ →</a>
-          )}
-        </div>
-      </div>
-    </div>
-    
-    <nav class="navigation">
-      <a href={`${base}`}>ホームに戻る</a>
-    </nav>
+    <div class="center back"><a href={base}>←引っ越し！引っ越し！さっさと(ry</a></div>
   </main>
 </BaseLayout>
 
 <style>
-  .photo-header {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-  
-  .photo-header img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-  
-  .photo-title {
-    margin-top: 1rem;
-    font-size: 1.2rem;
+  /* Mirrors the archived album: <body bgcolor="#FFFFFF" text="#CC9999" link="#CC9999">, <font size=1>. */
+  .album {
+    padding: 8px;
+    min-height: 100vh;
+    background: #fff;
     color: #cc9999;
+    font-family: "Times New Roman", "Hiragino Mincho ProN", serif;
+    font-size: 10px;
+    line-height: normal;
+  }
+
+  .album a {
+    color: #cc9999;
+    text-decoration: underline;
+  }
+
+  .album img {
+    vertical-align: bottom;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .owner {
     text-align: right;
-    padding-right: 2rem;
   }
-  
-  .photo-gallery {
-    padding: 2rem;
-    background: #fffef9;
-    border-radius: 8px;
-    margin: 2rem 0;
-  }
-  
-  .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-  
-  .photo-item img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 4px;
-    transition: transform 0.2s;
-  }
-  
-  .photo-item:hover img {
-    transform: scale(1.05);
-  }
-  
-  .pagination {
-    margin-top: 2rem;
-  }
-  
-  .photo-count {
-    text-align: center;
-    color: #666;
-    margin-bottom: 1rem;
-  }
-  
-  .page-navigation {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  
-  .page-numbers {
-    display: flex;
-    gap: 0.5rem;
-  }
-  
-  .page-number {
-    padding: 0.4rem 0.8rem;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    text-decoration: none;
-    color: #333;
-    transition: background 0.2s;
-  }
-  
-  .page-number:hover {
-    background: #ff8c94;
-    color: white;
-  }
-  
-  .page-number.active {
-    background: #ff8c94;
-    color: white;
-    font-weight: bold;
-  }
-  
-  .page-link {
-    padding: 0.5rem 1rem;
-    background: #fff;
-    border: 1px solid #ff8c94;
-    border-radius: 20px;
-    text-decoration: none;
-    color: #ff8c94;
-    transition: all 0.2s;
-  }
-  
-  .page-link:hover {
-    background: #ff8c94;
-    color: white;
-  }
-  
-  .navigation {
-    margin-top: 2rem;
-    text-align: center;
-  }
-  
-  .navigation a {
-    display: inline-block;
-    padding: 0.8rem 2rem;
-    background: #fff;
-    color: #333;
-    text-decoration: none;
-    border: 2px solid #ff8c94;
-    border-radius: 25px;
-    transition: all 0.3s;
-  }
-  
-  .navigation a:hover {
-    background: #ff8c94;
-    color: white;
+
+  .pager,
+  .back {
+    margin-top: 1em;
   }
 </style>
